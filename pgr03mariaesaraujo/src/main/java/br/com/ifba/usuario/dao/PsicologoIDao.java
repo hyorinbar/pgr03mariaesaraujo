@@ -1,19 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.com.ifba.usuario.dao;
 
-import br.com.ifba.infrastructure.dao.GenericIDao;
 import br.com.ifba.usuario.entity.Psicologo;
+import java.util.List;
 
-/**
- *
- * @author guest
- */
-public interface PsicologoIDao extends GenericIDao<Psicologo, String> {
+public interface PsicologoIDao {
+
+    void save(Psicologo psicologo);
+
+    void update(Psicologo psicologo);
+
+    void delete(Psicologo psicologo);
+
+    Psicologo findById(String cpf);
+
+    List<Psicologo> findAll();
 
     Psicologo findByCrp(String crp);
-
 }
 

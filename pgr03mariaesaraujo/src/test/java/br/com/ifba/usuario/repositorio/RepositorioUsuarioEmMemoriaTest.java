@@ -1,5 +1,6 @@
 package br.com.ifba.usuario.repositorio;
 
+import br.com.ifba.usuario.repository.RepositorioUsuarioEmMemoria;
 import br.com.ifba.infrastructure.util.JPAUtil;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.exception.UsuarioNaoEncontradoException;
