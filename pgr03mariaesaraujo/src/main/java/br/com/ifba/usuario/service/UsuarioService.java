@@ -1,3 +1,4 @@
+
 package br.com.ifba.usuario.service;
 
 import br.com.ifba.usuario.dao.UsuarioIDao;
@@ -6,8 +7,10 @@ import br.com.ifba.usuario.exception.NegocioException;
 import br.com.ifba.usuario.validar.ValidadorUsuario;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class UsuarioService implements UsuarioIService {
@@ -49,6 +52,8 @@ public class UsuarioService implements UsuarioIService {
         }
 
         usuarioDao.save(usuario);
+        log.info("Cadastro de usuário do tipo {} realizado com sucesso.",
+                usuario.getClass().getSimpleName());
     }
 
     @Override
@@ -84,6 +89,8 @@ public class UsuarioService implements UsuarioIService {
         }
 
         usuarioDao.update(usuario);
+        log.info("Atualização de usuário do tipo {} realizada com sucesso.",
+                usuario.getClass().getSimpleName());
     }
 
     @Override
@@ -106,6 +113,8 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public void delete(Usuario usuario) {
         usuarioDao.delete(usuario);
+        log.info("Exclusão de usuário do tipo {} realizada com sucesso.",
+                usuario.getClass().getSimpleName());
     }
 
     @Override
