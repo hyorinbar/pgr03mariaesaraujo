@@ -17,13 +17,7 @@
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
-            <version>13.11.1</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-database-postgresql</artifactId>
-            <version>13.11.1</version>
+            <version>9.22.3</version>
         </dependency>
 
         <!-- JUnit -->
@@ -77,7 +71,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>25</maven.compiler.release>
+            <maven.compiler.release>17</maven.compiler.release>
         <exec.mainClass>br.com.ifba.pgr03mariaesaraujo.Pgr03mariaesaraujo</exec.mainClass>
     </properties>
 
