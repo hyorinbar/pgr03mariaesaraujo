@@ -1,18 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package br.com.ifba.usuario.dao;
 
-import br.com.ifba.infrastructure.dao.GenericIDao;
 import br.com.ifba.usuario.entity.Paciente;
+import java.util.List;
 
-/**
- *
- * @author guest
- */
-public interface PacienteIDao extends GenericIDao<Paciente, String> {
+public interface PacienteIDao {
+
+    void save(Paciente paciente);
+
+    void update(Paciente paciente);
+
+    void delete(Paciente paciente);
+
+    Paciente findById(String cpf);
+
+    List<Paciente> findAll();
 
     Paciente findByEmail(String email);
-
 }

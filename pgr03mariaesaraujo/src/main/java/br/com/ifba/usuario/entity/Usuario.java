@@ -20,6 +20,14 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
     private String login;
     
     private String nome;
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
     
     @Column(name = "genero", nullable = false)
     private String genero;

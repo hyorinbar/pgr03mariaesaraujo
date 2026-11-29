@@ -5,7 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "Pacientes")
+@Table(name = "paciente")
 public class Paciente extends Usuario {
     public Paciente() {
         super();

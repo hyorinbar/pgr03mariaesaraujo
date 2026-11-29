@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 
 
 @Entity
-@Table(name = "Psicologos")
+@Table(name = "psicologo")
 public class Psicologo extends Usuario {
     
     @Column(name = "crp", nullable = false)
