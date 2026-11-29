@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package br.com.ifba.usuario.view;
 
 import br.com.ifba.usuario.controller.UsuarioController;
@@ -16,9 +12,7 @@ import javax.swing.JOptionPane;
 import javax.swing.border.Border;
 import java.util.Arrays;
 import java.awt.HeadlessException;
-import org.springframework.stereotype.Component;
 
-@Component
 public class TelaEditarUsuario extends javax.swing.JFrame {
     private final UsuarioIController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaEditarUsuario.class.getName());
