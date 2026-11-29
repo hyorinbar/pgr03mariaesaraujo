@@ -15,7 +15,6 @@ import java.awt.HeadlessException;
 
 public class TelaEditarUsuario extends javax.swing.JFrame {
     private final UsuarioIController controller;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaEditarUsuario.class.getName());
     private String cpfUsuario;
 
     public TelaEditarUsuario(String cpf, UsuarioIController controller) {

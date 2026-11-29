@@ -18,7 +18,6 @@ import java.util.List;
 @org.springframework.stereotype.Component
 public class TelaUsuarios extends javax.swing.JFrame {
     private final UsuarioIController controller;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaUsuarios.class.getName());
 
     /**
      * Creates new form TelaUsuarios
