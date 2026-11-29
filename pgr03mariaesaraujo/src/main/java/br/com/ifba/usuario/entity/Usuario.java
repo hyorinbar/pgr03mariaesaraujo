@@ -1,89 +1,69 @@
-
 package br.com.ifba.usuario.entity;
 
 import br.com.ifba.infrastructure.entity.PersistenceEntity;
 import br.com.ifba.usuario.interfaces.Autenticavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
-import java.util.Objects;
-import java.util.ArrayList;
 import java.util.List;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 @Entity
+@NoArgsConstructor
+@ToString(exclude = "senha")
+@EqualsAndHashCode(exclude = "senha", callSuper = false)
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Usuario extends PersistenceEntity implements Autenticavel {
 
+    @Getter
+    @Setter
     @Column(name = "login", nullable = false)
     private String login;
-    
+
+    @Getter
+    @Setter
     private String nome;
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-    
+    @Getter
+    @Setter
     @Column(name = "genero", nullable = false)
     private String genero;
-    
+
+    @Getter
+    @Setter
     @Column(name = "data_nascimento", nullable = false)
     private String dataNascimento;
-    
+
+    @Getter
+    @Setter
     @Column(name = "telefone")
     private String tel;
-    
+
+    @Getter
+    @Setter
     @Column(name = "email", nullable = false)
     private String email;
-    
+
+    @Getter
+    @Setter
     @Column(name = "senha", nullable = false)
     private String senha;
-    
-    //private List<Perfil> perfis;
-    //private List<Vinculo> vinculos;
 
     public boolean autenticar(String login, String senha) {
         return this.login.equals(login) && this.senha.equals(senha);
     }
-    
+
     public boolean realizarLogin(Autenticavel usuario, String login, String senha) {
         return usuario.autenticar(login, senha);
     }
-    
-    // O login identifica o usuário no sistema e deve ser único.
-    @Override
-    public boolean equals(Object objeto) {
-        if (this == objeto) {
-            return true;
-        }
-
-        if (objeto == null || getClass() != objeto.getClass()) {
-            return false;
-        }
-
-        Usuario outroUsuario = (Usuario) objeto;
-
-        return Objects.equals(this.login, outroUsuario.login);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(login);
-    }
-
-    public Usuario() {
-    //    this.perfis = new ArrayList<>();
-    //    this.vinculos = new ArrayList<>();
-    }
 
     public Usuario(String login, String cpf, String genero, String dataNascimento,
-                   String tel, String email, String senha) {
-
+            String tel, String email, String senha) {
         this.login = login;
         this.cpf = cpf;
         this.genero = genero;
@@ -91,14 +71,11 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
         this.tel = tel;
         this.email = email;
         this.senha = senha;
-    //    this.perfis = new ArrayList<>();
-    //    this.vinculos = new ArrayList<>();
     }
 
     public Usuario(String login, String cpf, String genero, String dataNascimento,
-                   String tel, String email, String senha,
-                   List<Perfil> perfis, List<Vinculo> vinculos) {
-
+            String tel, String email, String senha,
+            List<Perfil> perfis, List<Vinculo> vinculos) {
         this.login = login;
         this.cpf = cpf;
         this.genero = genero;
@@ -106,83 +83,9 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
         this.tel = tel;
         this.email = email;
         this.senha = senha;
-    //    this.perfis = perfis;
-    //    this.vinculos = vinculos;
     }
-    
+
     public String getTipo() {
-    return "Usuario";
+        return "Usuario";
     }
-
-    public String getLogin() {
-        return login;
-    }
-
-    public void setLogin(String login) {
-        this.login = login;
-    }
-
-    public String getGenero() {
-        return genero;
-    }
-
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    public String getDataNascimento() {
-        return dataNascimento;
-    }
-
-    public void setDataNascimento(String dataNascimento) {
-        this.dataNascimento = dataNascimento;
-    }
-
-    public String getTel() {
-        return tel;
-    }
-
-    public void setTel(String tel) {
-        this.tel = tel;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-
-/*    public List<Perfil> getPerfis() {
-        return perfis;
-    }
-
-    public void setPerfis(List<Perfil> perfis) {
-        this.perfis = perfis;
-    }
-
-    public void adicionarPerfil(Perfil perfil) {
-        perfis.add(perfil);
-    }
-
-    public List<Vinculo> getVinculos() {
-        return vinculos;
-    }
-
-    public void setVinculos(List<Vinculo> vinculos) {
-        this.vinculos = vinculos;
-    }
-
-    public void adicionarVinculo(Vinculo vinculo) {
-        vinculos.add(vinculo);
-    }*/
 }

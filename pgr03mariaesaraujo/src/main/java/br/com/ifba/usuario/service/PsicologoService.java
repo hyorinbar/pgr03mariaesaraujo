@@ -1,4 +1,3 @@
-
 package br.com.ifba.usuario.service;
 
 import br.com.ifba.usuario.dao.PsicologoIDao;
