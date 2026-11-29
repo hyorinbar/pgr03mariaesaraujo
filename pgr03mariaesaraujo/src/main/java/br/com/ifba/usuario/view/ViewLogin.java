@@ -1,14 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package br.com.ifba.usuario.view;
 
 import br.com.ifba.usuario.controller.UsuarioController;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.interfaces.Autenticavel;
-import br.com.ifba.usuario.entity.Paciente; 
+import br.com.ifba.usuario.entity.Paciente;
 import br.com.ifba.usuario.entity.Psicologo;
 import br.com.ifba.usuario.service.UsuarioIService;
 import br.com.ifba.usuario.service.UsuarioService;
@@ -16,12 +12,9 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ViewLogin extends javax.swing.JFrame {
-    private final UsuarioIController controller;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewLogin.class.getName());
 
-    /**
-     * Creates new form ViewLogin
-     */
+    private final UsuarioIController controller;
+
     public ViewLogin(UsuarioIController controller) {
         this.controller = controller;
         initComponents();

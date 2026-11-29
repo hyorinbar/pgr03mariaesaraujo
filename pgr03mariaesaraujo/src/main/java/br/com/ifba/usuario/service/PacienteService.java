@@ -4,17 +4,14 @@ package br.com.ifba.usuario.service;
 import br.com.ifba.usuario.dao.PacienteIDao;
 import br.com.ifba.usuario.entity.Paciente;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class PacienteService implements PacienteIService {
 
     private final PacienteIDao dao;
-
-    // Injeção de dependência pelo construtor
-    public PacienteService(PacienteIDao dao) {
-        this.dao = dao;
-    }
 
     @Override
     public void save(Paciente paciente) {
@@ -46,4 +43,5 @@ public class PacienteService implements PacienteIService {
         return dao.findByEmail(email);
     }
 }
+
 

@@ -21,12 +21,9 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class TelaCadastro extends javax.swing.JFrame {
-    private final UsuarioIController controller;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCadastro.class.getName());
 
-    /**
-     * Creates new form ViewLogin
-     */
+    private final UsuarioIController controller;
+
     public TelaCadastro(UsuarioIController controller) {
         this.controller = controller;
         initComponents();

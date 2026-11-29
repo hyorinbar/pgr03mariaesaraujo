@@ -6,22 +6,20 @@ import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.exception.NegocioException;
 import br.com.ifba.usuario.validar.ValidadorUsuario;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class UsuarioService implements UsuarioIService {
 
     private final UsuarioIDao usuarioDao;
 
-    // Injeção de dependência pelo construtor
-    public UsuarioService(UsuarioIDao dao) {
-        this.usuarioDao = dao;
-    }
-
     @Override
     public void save(Usuario usuario) {
 
-        // Verifica campos obrigatórios
         if (usuario.getLogin() == null || usuario.getLogin().trim().isEmpty()
                 || usuario.getCpf() == null || usuario.getCpf().trim().isEmpty()
                 || usuario.getDataNascimento() == null || usuario.getDataNascimento().trim().isEmpty()
@@ -32,19 +30,16 @@ public class UsuarioService implements UsuarioIService {
             throw new NegocioException("Preencha todos os campos.");
         }
 
-        // Verifica palavras proibidas no login
         if (ValidadorUsuario.contemPalavraProibida(usuario.getLogin())) {
             throw new NegocioException(
                     "O nome de usuário contém uma palavra proibida."
             );
         }
 
-        // Verifica CPF
         if (!ValidadorUsuario.cpfValido(usuario.getCpf())) {
             throw new NegocioException("CPF inválido.");
         }
 
-        // Verifica força da senha
         if (!ValidadorUsuario.senhaForte(usuario.getSenha())) {
             throw new NegocioException(
                     "A senha deve possuir pelo menos 8 caracteres, "
@@ -52,13 +47,13 @@ public class UsuarioService implements UsuarioIService {
             );
         }
 
-        // Verifica se o login já existe
         if (usuarioDao.existsByLogin(usuario.getLogin())) {
             throw new NegocioException("Este login já está cadastrado.");
         }
 
-        // Se todas as regras forem respeitadas, salva
         usuarioDao.save(usuario);
+        log.info("Cadastro de usuário do tipo {} realizado com sucesso.",
+                usuario.getClass().getSimpleName());
     }
 
     @Override
@@ -72,7 +67,7 @@ public class UsuarioService implements UsuarioIService {
 
         save(usuario);
     }
-    
+
     @Override
     public void update(Usuario usuario) {
 
@@ -82,7 +77,7 @@ public class UsuarioService implements UsuarioIService {
 
             throw new NegocioException("Preencha todos os campos.");
         }
-        
+
         Usuario existente = usuarioDao.findByLogin(usuario.getLogin());
 
         if (existente != null
@@ -94,8 +89,10 @@ public class UsuarioService implements UsuarioIService {
         }
 
         usuarioDao.update(usuario);
+        log.info("Atualização de usuário do tipo {} realizada com sucesso.",
+                usuario.getClass().getSimpleName());
     }
-    
+
     @Override
     public boolean autenticar(String login, String senha) {
 
@@ -116,6 +113,8 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public void delete(Usuario usuario) {
         usuarioDao.delete(usuario);
+        log.info("Exclusão de usuário do tipo {} realizada com sucesso.",
+                usuario.getClass().getSimpleName());
     }
 
     @Override
