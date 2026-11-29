@@ -53,7 +53,7 @@ public class UsuarioService implements UsuarioIService {
         }
 
         // Verifica se o login já existe
-        if (usuarioDao.findByLogin(usuario.getLogin()) != null) {
+        if (usuarioDao.existsByLogin(usuario.getLogin())) {
             throw new NegocioException("Este login já está cadastrado.");
         }
 

@@ -93,4 +93,12 @@ public class UsuarioServiceTest {
         assertTrue(service.autenticar("mariaedu", "Maria123"));
         assertFalse(service.autenticar("mariaedu", "senhaErrada"));
     }
+    
+    @Test
+    public void deveVerificarSeLoginExiste() {
+        service.save(criarUsuario());
+
+        assertTrue(fakeDao.existsByLogin("mariaedu"));
+        assertFalse(fakeDao.existsByLogin("outroLogin"));
+    }
 }

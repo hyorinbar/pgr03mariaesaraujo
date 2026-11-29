@@ -16,5 +16,9 @@ public interface UsuarioIDao {
     List<Usuario> findAll();
 
     Usuario findByLogin(String login);
+    
+    default boolean existsByLogin(String login) {
+        return findByLogin(login) != null;
+    }
 }
 

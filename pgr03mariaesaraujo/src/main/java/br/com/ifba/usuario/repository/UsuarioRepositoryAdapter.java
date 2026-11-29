@@ -43,4 +43,9 @@ public class UsuarioRepositoryAdapter implements UsuarioIDao {
     public Usuario findByLogin(String login) {
         return repositorio.findByLogin(login);
     }
+    
+    @Override
+    public boolean existsByLogin(String login) {
+        return repositorio.existsByLogin(login);
+    }
 }
